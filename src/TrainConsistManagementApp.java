@@ -1,13 +1,14 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
-class GoodsBogie {
-    String type;
-    String cargo;
+class Bogie {
+    String name;
+    int capacity;
 
-    GoodsBogie(String type, String cargo) {
-        this.type = type;
-        this.cargo = cargo;
+    Bogie(String name, int capacity) {
+        this.name = name;
+        this.capacity = capacity;
     }
 }
 
@@ -17,23 +18,35 @@ public class TrainConsistManagementApp {
 
         System.out.println("=== Train Consist Management App ===");
 
-        List<GoodsBogie> goodsBogies = new ArrayList<>();
+        List<Bogie> bogies = new ArrayList<>();
 
-        goodsBogies.add(new GoodsBogie("Box", "Coal"));
-        goodsBogies.add(new GoodsBogie("Flatbed", "Machinery"));
-        goodsBogies.add(new GoodsBogie("Cylindrical", "Petroleum"));
-        goodsBogies.add(new GoodsBogie("Open", "Cement"));
-
-        boolean isSafetyCompliant = goodsBogies.stream()
-                .allMatch(bogie ->
-                        !bogie.type.equals("Cylindrical") ||
-                                bogie.cargo.equals("Petroleum")
-                );
-
-        if (isSafetyCompliant) {
-            System.out.println("Train is safety compliant.");
-        } else {
-            System.out.println("Train is not safety compliant.");
+        for (int i = 1; i <= 100000; i++) {
+            bogies.add(new Bogie("Bogie " + i, i % 100));
         }
+
+        long loopStart = System.nanoTime();
+
+        List<Bogie> loopFiltered = new ArrayList<>();
+
+        for (Bogie bogie : bogies) {
+            if (bogie.capacity > 60) {
+                loopFiltered.add(bogie);
+            }
+        }
+
+        long loopEnd = System.nanoTime();
+        long loopDuration = loopEnd - loopStart;
+
+        long streamStart = System.nanoTime();
+
+        List<Bogie> streamFiltered = bogies.stream()
+                .filter(b -> b.capacity > 60)
+                .collect(Collectors.toList());
+
+        long streamEnd = System.nanoTime();
+        long streamDuration = streamEnd - streamStart;
+
+        System.out.println("Loop-Based Filtering Time: " + loopDuration + " ns");
+        System.out.println("Stream-Based Filtering Time: " + streamDuration + " ns");
     }
 }
