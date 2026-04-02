@@ -1,18 +1,17 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 class Bogie {
     String name;
+    String type;
     int capacity;
 
-    Bogie(String name, int capacity) {
+    Bogie(String name, String type, int capacity) {
         this.name = name;
+        this.type = type;
         this.capacity = capacity;
-    }
-
-    void display() {
-        System.out.println(name + " - Capacity: " + capacity);
     }
 }
 
@@ -24,19 +23,24 @@ public class TrainConsistManagementApp {
 
         List<Bogie> bogies = new ArrayList<>();
 
-        bogies.add(new Bogie("Sleeper", 72));
-        bogies.add(new Bogie("AC Chair", 78));
-        bogies.add(new Bogie("First Class", 24));
-        bogies.add(new Bogie("Cargo", 50));
+        bogies.add(new Bogie("Sleeper Coach 1", "Passenger", 72));
+        bogies.add(new Bogie("Sleeper Coach 2", "Passenger", 72));
+        bogies.add(new Bogie("AC Chair Coach", "Passenger", 78));
+        bogies.add(new Bogie("Cargo Wagon 1", "Cargo", 50));
+        bogies.add(new Bogie("Cargo Wagon 2", "Cargo", 60));
+        bogies.add(new Bogie("Guard Van", "Utility", 5));
 
-        List<Bogie> filteredBogies = bogies.stream()
-                .filter(b -> b.capacity > 60)
-                .collect(Collectors.toList());
+        Map<String, List<Bogie>> groupedBogies = bogies.stream()
+                .collect(Collectors.groupingBy(b -> b.type));
 
-        System.out.println("Passenger Bogies with Capacity Greater Than 60:");
+        System.out.println("Grouped Bogies:");
 
-        for (Bogie bogie : filteredBogies) {
-            bogie.display();
+        for (Map.Entry<String, List<Bogie>> entry : groupedBogies.entrySet()) {
+            System.out.println(entry.getKey() + ":");
+
+            for (Bogie bogie : entry.getValue()) {
+                System.out.println("  " + bogie.name + " - Capacity: " + bogie.capacity);
+            }
         }
     }
 }
