@@ -1,5 +1,4 @@
-import java.util.HashSet;
-import java.util.Set;
+import java.util.LinkedList;
 
 public class TrainConsistManagementApp {
 
@@ -7,24 +6,22 @@ public class TrainConsistManagementApp {
 
         System.out.println("=== Train Consist Management App ===");
 
-        // Create a HashSet to store unique bogie IDs
-        Set<String> bogieIds = new HashSet<>();
+        LinkedList<String> trainConsist = new LinkedList<>();
 
-        // Add bogie IDs
-        bogieIds.add("BG101");
-        bogieIds.add("BG102");
-        bogieIds.add("BG103");
-        bogieIds.add("BG101"); // Duplicate ID
-        bogieIds.add("BG104");
-        bogieIds.add("BG102"); // Duplicate ID
+        trainConsist.add("Engine");
+        trainConsist.add("Sleeper");
+        trainConsist.add("AC");
+        trainConsist.add("Cargo");
+        trainConsist.add("Guard");
 
-        // Display all unique bogie IDs
-        System.out.println("Unique Bogie IDs in Train Consist:");
-        for (String id : bogieIds) {
-            System.out.println(id);
+        trainConsist.add(2, "Pantry Car");
+
+        trainConsist.removeFirst();
+        trainConsist.removeLast();
+
+        System.out.println("Final Ordered Train Consist:");
+        for (String bogie : trainConsist) {
+            System.out.println(bogie);
         }
-
-        // Display total count of unique bogies
-        System.out.println("\nTotal Unique Bogies: " + bogieIds.size());
     }
 }
