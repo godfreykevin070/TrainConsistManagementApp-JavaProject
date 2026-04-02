@@ -1,6 +1,6 @@
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 class Bogie {
     String name;
@@ -27,12 +27,15 @@ public class TrainConsistManagementApp {
         bogies.add(new Bogie("Sleeper", 72));
         bogies.add(new Bogie("AC Chair", 78));
         bogies.add(new Bogie("First Class", 24));
+        bogies.add(new Bogie("Cargo", 50));
 
-        bogies.sort(Comparator.comparingInt(bogie -> bogie.capacity));
+        List<Bogie> filteredBogies = bogies.stream()
+                .filter(b -> b.capacity > 60)
+                .collect(Collectors.toList());
 
-        System.out.println("Bogies Sorted by Capacity:");
+        System.out.println("Passenger Bogies with Capacity Greater Than 60:");
 
-        for (Bogie bogie : bogies) {
+        for (Bogie bogie : filteredBogies) {
             bogie.display();
         }
     }
